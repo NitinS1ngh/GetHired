@@ -13,30 +13,47 @@ import applicationRoute from "./routes/application.route.js";
 
 const app = express();
 
-
-//middleware
+/* =======================
+   MIDDLEWARE
+======================= */
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-const corsOptions = {
-  origin: ["https://get-hired-pearl.vercel.app"],
-  credentials: true,
-};
+app.use(
+  cors({
+    origin: "https://get-hired-pearl.vercel.app",
+    credentials: true,
+  })
+);
 
-app.use(cors(corsOptions));
+/* =======================
+   ROOT ROUTE (IMPORTANT)
+======================= */
+app.get("/", (req, res) => {
+  res.status(200).send("Backend is running 🚀");
+});
 
-const PORT = process.env.PORT || 5001;
-
- 
-//api's
-
+/* =======================
+   API ROUTES
+======================= */
 app.use("/api/user", userRoute);
 app.use("/api/company", companyRoute);
 app.use("/api/job", jobRoute);
 app.use("/api/application", applicationRoute);
 
-app.listen(PORT, () => {
-  connectDB();
-  console.log(`Server is running on port ${PORT}`);
-});
+/* =======================
+   SERVER START
+======================= */
+const PORT = process.env.PORT || 5001;
+
+connectDB()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`✅ Server running on port ${PORT}`);
+    });
+  })
+  .catch((error) => {
+    console.error("❌ MongoDB connection failed:", error);
+    process.exit(1);
+  });
