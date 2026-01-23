@@ -23,6 +23,15 @@ This GetHired application allows users to search and apply for jobs, as well as 
 - Employer dashboard for managing job postings
 - Responsive design for mobile and desktop
 
+  ## 🌐 Live Links
+
+### 🚀 Frontend (Vercel)
+🔗 [https://get-hired-pearl.vercel.app](https://get-hired-pearl.vercel.app)
+
+### 🛠️ Backend (Render)
+🔗 [https://your-backend-name.onrender.com](https://gethired-sqkq.onrender.com)
+
+
 ## Installation
 
 To run this project locally, follow these steps:
